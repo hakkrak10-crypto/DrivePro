@@ -44,6 +44,7 @@ kotlin {
 
         val jvmCommonTest = create("jvmCommonTest") {
             dependsOn(commonTest.get())
+            dependencies { implementation(kotlin("test")) }
         }
 
         named("androidMain") {
