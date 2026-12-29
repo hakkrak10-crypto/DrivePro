@@ -2,12 +2,13 @@ name: Build
 
 on:
   push:
-    branches: [master]
+    branches: [main]
     paths-ignore:
       - "**.md"
       - "**.yml"
       - LICENSE
   pull_request:
+    branches: [main]
     types: [opened, synchronize, reopened, labeled]
     paths-ignore:
       - "**.md"
