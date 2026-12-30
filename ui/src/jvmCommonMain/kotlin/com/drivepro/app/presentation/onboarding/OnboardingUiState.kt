@@ -10,6 +10,7 @@ data class OnboardingUiState(
     val step: OnboardingStep = OnboardingStep.WELCOME,
     val working: Boolean = false,
     val error: UiText? = null,
+    val errorDetail: String? = null,
     val codePhoneNumber: String = "",
     val codeChannel: CodeDeliveryChannel = CodeDeliveryChannel.TELEGRAM_APP,
     val codeLength: Int? = null,

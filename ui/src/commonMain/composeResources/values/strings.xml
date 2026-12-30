@@ -1170,4 +1170,17 @@
         <item>Rainbow</item>
         <item>Fruit salad</item>
     </string-array>
+    <string name="onboarding_api_title">Your Telegram API keys</string>
+    <string name="onboarding_api_subtitle">DrivePro stores your files in Telegram. Telegram asks every app for its own keys. Yours stay on this phone.</string>
+    <string name="onboarding_api_reassurance_title">These are not your Telegram login</string>
+    <string name="onboarding_api_reassurance_body">You do not enter your phone number or your password here. These keys only identify the app to Telegram.</string>
+    <string name="onboarding_api_site_note">The site is in English. It belongs to Telegram, that is normal.</string>
+    <string name="onboarding_api_id_hint">Digits only, the number shown next to api_id (for example 1234567)</string>
+    <string name="onboarding_api_hash_hint">32 characters, the code shown next to api_hash</string>
+    <string name="onboarding_api_id_invalid">Digits only, the number shown next to api_id on my.telegram.org</string>
+    <string name="onboarding_api_hash_invalid">32 characters, exactly as shown next to api_hash</string>
+    <string name="onboarding_api_paste">Paste</string>
+    <string name="onboarding_api_next_step">Next, we will ask for your phone number to connect your Telegram account.</string>
+    <string name="onboarding_api_keys_rejected">Telegram did not recognise these keys. Check they come from your own API development tools page.</string>
+    <string name="onboarding_api_details">Details</string>
 </resources>
