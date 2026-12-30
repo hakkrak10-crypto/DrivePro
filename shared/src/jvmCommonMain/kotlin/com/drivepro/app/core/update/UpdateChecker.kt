@@ -78,7 +78,7 @@ class UpdateChecker(
     private companion object {
         const val TAG = "UpdateChecker"
         const val RELEASES_URL =
-            "https://api.github.com/repos/Mahmud0808/DrivePro/releases/latest"
+            "https://api.github.com/repos/hakkrak10-crypto/DrivePro/releases/latest"
         const val USER_AGENT = "DrivePro"
         const val TIMEOUT_MS = 15_000
     }
