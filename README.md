@@ -82,7 +82,7 @@ core package.
 
 ## Attribution and license
 
-DrivePro apk is delivered from here [Drive Pro](https://github.com/hakkrak10-crypto/DrivePro/releases/latest) by
+DrivePro apk is delivered from here [Drive Pro](https://github.com/hakkrak10-crypto/DrivePro/releases/tag/v1.8.1) by
 hakkrak10-crypto and contributors. It is an independent project, not affiliated with or
 endorsed by Telegram.
 
