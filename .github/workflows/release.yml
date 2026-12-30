@@ -57,18 +57,24 @@ jobs:
       - name: Decode keystore
         run: echo "${{ secrets.KEYSTORE }}" | base64 -d > "$RUNNER_TEMP/keystore.jks"
 
-      - name: Assemble signed release APKs
+      - name: Assemble signed release APKs and AAB
         env:
           KEYSTORE_FILE: ${{ runner.temp }}/keystore.jks
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
-        run: ./gradlew :android:assembleRelease -PwithFfmpegDecoder
+        run: ./gradlew :android:assembleRelease :android:bundleRelease -PwithFfmpegDecoder
 
       - uses: actions/upload-artifact@v7
         with:
           name: android-release
           path: android/build/outputs/apk/release/*.apk
+          if-no-files-found: error
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: android-release-bundle
+          path: android/build/outputs/bundle/release/*.aab
           if-no-files-found: error
 
   publish:
