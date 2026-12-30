@@ -82,8 +82,8 @@ core package.
 
 ## Attribution and license
 
-DrivePro apk is delivred from here [Drive Pro](https://github.com/hakkrak10-crypto/DrivePro/actions/runs/52708229712) by
-hakkrak10-crypt and contributors. It is an independent project, not affiliated with or
+DrivePro apk is delivered from here [Drive Pro](https://github.com/hakkrak10-crypto/DrivePro/releases/latest) by
+hakkrak10-crypto and contributors. It is an independent project, not affiliated with or
 endorsed by Telegram.
 
 Licensed under the [Apache License 2.0](LICENSE). TDLib is BSL-1.0; the prebuilt
