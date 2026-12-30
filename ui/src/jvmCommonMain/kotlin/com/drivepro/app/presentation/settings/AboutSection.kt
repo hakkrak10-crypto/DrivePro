@@ -8,7 +8,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.Send
 import androidx.compose.material.icons.filled.Autorenew
 import androidx.compose.material.icons.filled.Code
 import androidx.compose.material.icons.filled.Coffee
@@ -39,8 +38,6 @@ import com.drivepro.app.resources.about_section_updates
 import com.drivepro.app.resources.about_source_code
 import com.drivepro.app.resources.about_source_code_summary
 import com.drivepro.app.resources.about_tagline
-import com.drivepro.app.resources.about_telegram
-import com.drivepro.app.resources.about_telegram_summary
 import com.drivepro.app.resources.about_update_ready
 import com.drivepro.app.resources.about_version
 import com.drivepro.app.resources.app_name
@@ -134,15 +131,6 @@ fun AboutSection(state: SettingsUiState, viewModel: SettingsViewModel) {
                 icon = Icons.Filled.Code,
                 subtitle = stringResource(Res.string.about_source_code_summary),
                 onClick = { urlOpener.open(AppLinks.REPOSITORY) }
-            )
-        }
-
-        add {
-            SettingsClickRow(
-                title = stringResource(Res.string.about_telegram),
-                icon = Icons.AutoMirrored.Filled.Send,
-                subtitle = stringResource(Res.string.about_telegram_summary),
-                onClick = { urlOpener.open(AppLinks.TELEGRAM) }
             )
         }
 

@@ -997,8 +997,6 @@
     <string name="about_source_code">کد منبع</string>
     <string name="about_source_code_summary">مرور پروژه در GitHub</string>
     <string name="about_tagline">درایو ابری خودتان، ذخیره‌شده در یک کانال خصوصی Telegram.</string>
-    <string name="about_telegram">کانال Telegram</string>
-    <string name="about_telegram_summary">اطلاعیه‌های انتشار و گفتگو</string>
     <string name="about_update_download">بارگیری</string>
     <string name="about_update_from">نصب‌شده %1$s، موجود %2$s</string>
     <string name="about_update_later">بعداً</string>

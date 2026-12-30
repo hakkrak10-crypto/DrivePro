@@ -1019,8 +1019,6 @@
     <string name="about_source_code">Code source</string>
     <string name="about_source_code_summary">Parcourir le projet sur GitHub</string>
     <string name="about_tagline">Votre propre stockage cloud, dans un canal Telegram privé.</string>
-    <string name="about_telegram">Canal Telegram</string>
-    <string name="about_telegram_summary">Annonces des versions et discussions</string>
     <string name="about_update_download">Télécharger</string>
     <string name="about_update_from">Installée : %1$s, disponible : %2$s</string>
     <string name="about_update_later">Plus tard</string>

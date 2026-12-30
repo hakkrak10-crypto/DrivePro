@@ -997,8 +997,6 @@
     <string name="about_source_code">सोर्स कोड</string>
     <string name="about_source_code_summary">GitHub पर प्रोजेक्ट देखें</string>
     <string name="about_tagline">आपकी अपनी क्लाउड ड्राइव, एक प्राइवेट Telegram चैनल में।</string>
-    <string name="about_telegram">Telegram चैनल</string>
-    <string name="about_telegram_summary">रिलीज़ की घोषणाएं और चर्चा</string>
     <string name="about_update_download">डाउनलोड करें</string>
     <string name="about_update_from">इंस्टॉल है %1$s, उपलब्ध है %2$s</string>
     <string name="about_update_later">बाद में</string>

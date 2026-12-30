@@ -1041,8 +1041,6 @@
     <string name="about_source_code">Исходный код</string>
     <string name="about_source_code_summary">Посмотреть проект на GitHub</string>
     <string name="about_tagline">Ваше собственное облако, сохраненное в приватном канале Telegram.</string>
-    <string name="about_telegram">Telegram канал</string>
-    <string name="about_telegram_summary">Анонсы релизов и обсуждение</string>
     <string name="about_update_download">Скачать</string>
     <string name="about_update_from">Установлена %1$s, доступна %2$s</string>
     <string name="about_update_later">Позже</string>

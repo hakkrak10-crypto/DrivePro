@@ -997,8 +997,6 @@
     <string name="about_source_code">Quellcode</string>
     <string name="about_source_code_summary">Projekt auf GitHub ansehen</string>
     <string name="about_tagline">Ihr eigenes Cloud-Laufwerk, gespeichert in einem privaten Telegram-Kanal.</string>
-    <string name="about_telegram">Telegram-Kanal</string>
-    <string name="about_telegram_summary">Versionsankündigungen und Diskussion</string>
     <string name="about_update_download">Herunterladen</string>
     <string name="about_update_from">Installiert %1$s, verfügbar %2$s</string>
     <string name="about_update_later">Später</string>

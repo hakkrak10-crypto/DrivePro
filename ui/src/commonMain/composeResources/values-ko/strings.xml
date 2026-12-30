@@ -975,8 +975,6 @@
     <string name="about_source_code">소스 코드</string>
     <string name="about_source_code_summary">GitHub에서 프로젝트 보기</string>
     <string name="about_tagline">비공개 Telegram 채널에 저장되는 나만의 클라우드 드라이브.</string>
-    <string name="about_telegram">Telegram 채널</string>
-    <string name="about_telegram_summary">출시 소식과 토론</string>
     <string name="about_update_download">다운로드</string>
     <string name="about_update_from">현재 %1$s, 최신 %2$s</string>
     <string name="about_update_later">나중에</string>

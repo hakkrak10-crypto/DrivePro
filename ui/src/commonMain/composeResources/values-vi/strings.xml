@@ -975,8 +975,6 @@
     <string name="about_source_code">Mã nguồn</string>
     <string name="about_source_code_summary">Xem dự án trên GitHub</string>
     <string name="about_tagline">Ổ đĩa đám mây của riêng bạn, lưu trong một kênh Telegram riêng tư.</string>
-    <string name="about_telegram">Kênh Telegram</string>
-    <string name="about_telegram_summary">Thông báo phát hành và thảo luận</string>
     <string name="about_update_download">Tải xuống</string>
     <string name="about_update_from">Hiện tại %1$s, mới nhất %2$s</string>
     <string name="about_update_later">Để sau</string>

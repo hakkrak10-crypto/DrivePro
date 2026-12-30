@@ -997,8 +997,6 @@
     <string name="about_source_code">Kaynak kodu</string>
     <string name="about_source_code_summary">Projeye GitHub'da göz atın</string>
     <string name="about_tagline">Özel bir Telegram kanalında saklanan kendi bulut sürücünüz.</string>
-    <string name="about_telegram">Telegram kanalı</string>
-    <string name="about_telegram_summary">Sürüm duyuruları ve tartışmalar</string>
     <string name="about_update_download">İndir</string>
     <string name="about_update_from">Yüklü: %1$s, mevcut: %2$s</string>
     <string name="about_update_later">Sonra</string>

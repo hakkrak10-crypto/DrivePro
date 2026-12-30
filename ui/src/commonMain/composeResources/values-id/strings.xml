@@ -999,8 +999,6 @@
     <string name="about_source_code">Kode Sumber (Source Code)</string>
     <string name="about_source_code_summary">Jelajahi proyek ini di repositori GitHub</string>
     <string name="about_tagline">Cloud drive pribadimu, tersimpan aman di channel private Telegram.</string>
-    <string name="about_telegram">Channel Telegram</string>
-    <string name="about_telegram_summary">Info perilisan versi baru dan diskusi</string>
     <string name="about_update_download">Unduh</string>
     <string name="about_update_from">Terpasang %1$s, versi baru %2$s</string>
     <string name="about_update_later">Nanti saja</string>

@@ -1041,8 +1041,6 @@
     <string name="about_source_code">Вихідний код</string>
     <string name="about_source_code_summary">Переглянути проєкт на GitHub</string>
     <string name="about_tagline">Ваш власний хмарний диск у приватному каналі Telegram.</string>
-    <string name="about_telegram">Канал у Telegram</string>
-    <string name="about_telegram_summary">Анонси випусків і обговорення</string>
     <string name="about_update_download">Завантажити</string>
     <string name="about_update_from">Встановлено %1$s, доступно %2$s</string>
     <string name="about_update_later">Пізніше</string>

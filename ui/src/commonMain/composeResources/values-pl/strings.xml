@@ -1041,8 +1041,6 @@
     <string name="about_source_code">Kod źródłowy</string>
     <string name="about_source_code_summary">Przeglądaj projekt na GitHubie</string>
     <string name="about_tagline">Twój własny dysk w chmurze, w prywatnym kanale Telegram.</string>
-    <string name="about_telegram">Kanał Telegram</string>
-    <string name="about_telegram_summary">Ogłoszenia o wydaniach i dyskusja</string>
     <string name="about_update_download">Pobierz</string>
     <string name="about_update_from">Zainstalowana %1$s, dostępna %2$s</string>
     <string name="about_update_later">Później</string>

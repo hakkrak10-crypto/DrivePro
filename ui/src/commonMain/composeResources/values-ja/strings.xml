@@ -975,8 +975,6 @@
     <string name="about_source_code">ソースコード</string>
     <string name="about_source_code_summary">GitHub でプロジェクトを見る</string>
     <string name="about_tagline">非公開の Telegram チャンネルに保存する、あなただけのクラウドドライブ。</string>
-    <string name="about_telegram">Telegram チャンネル</string>
-    <string name="about_telegram_summary">リリースのお知らせとディスカッション</string>
     <string name="about_update_download">ダウンロード</string>
     <string name="about_update_from">インストール済み %1$s、利用可能 %2$s</string>
     <string name="about_update_later">後で</string>

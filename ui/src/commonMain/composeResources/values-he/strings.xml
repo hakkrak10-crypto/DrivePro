@@ -997,8 +997,6 @@
     <string name="about_source_code">קוד מקור</string>
     <string name="about_source_code_summary">עיון בפרויקט ב-GitHub</string>
     <string name="about_tagline">כונן הענן שלך, מאוחסן בערוץ Telegram פרטי.</string>
-    <string name="about_telegram">ערוץ Telegram</string>
-    <string name="about_telegram_summary">הכרזות גרסאות ודיון</string>
     <string name="about_update_download">הורדה</string>
     <string name="about_update_from">מותקן %1$s, זמין %2$s</string>
     <string name="about_update_later">אחר כך</string>
