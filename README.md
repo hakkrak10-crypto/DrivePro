@@ -2,9 +2,9 @@
 
 <img src="android/src/main/res/mipmap-xxxhdpi/ic_launcher.webp" width="120" alt="CloudPro icon">
 
-# CloudPro
+# DrivePro
 
-Android-only personal cloud drive backed by a private Telegram channel.
+Android personal cloud drive backed by a private Telegram channel.
 
 [![Android](https://img.shields.io/badge/Android-8.0%2B-3DDC84?style=for-the-badge&logo=android&logoColor=white)](#requirements)
 [![Kotlin](https://img.shields.io/badge/Kotlin-2.5-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white)](https://kotlinlang.org)
@@ -14,11 +14,10 @@ Android-only personal cloud drive backed by a private Telegram channel.
 
 ## About
 
-CloudPro stores files in a private Telegram channel on your own account. There is no
-CloudPro server. A local index keeps browsing and search fast and available offline.
+-DrivePro stores files in a private Telegram channel on your own account. A local index keeps browsing and search fast and available offline.
 
-This repository is the Android-only line: the Android app plus the shared storage/UI
-modules it needs. Desktop apps, the website, translated docs and screenshots were removed.
+This repository is the Android line: the Android app plus the shared storage/UI
+modules it needs.
 JVM targets remain only so engine and UI tests can run without an emulator.
 
 ## Features
@@ -36,13 +35,13 @@ JVM targets remain only so engine and UI tests can run without an emulator.
 
 ## Requirements
 
-- Android 8.0 (API 26) or newer
-- A Telegram account
+- Android 8.0 (API 26) or newer ✔️
+- A Telegram account ✔️
 - Your own Telegram API credentials, free from
   [my.telegram.org](https://my.telegram.org) under *API development tools*
 
 Enter the `api_id` and `api_hash` at first launch. They are stored encrypted on device
-and are never bundled into the app. Keep them private.
+and are never bundled into the app. Keep them private.✔️
 
 ## Build
 
@@ -83,9 +82,15 @@ core package.
 
 ## Attribution and license
 
-CloudPro is derived from [TeleDrive](https://github.com/Mahmud0808/TeleDrive) by
-Mahmud0808 and contributors. It is an independent project, not affiliated with or
+DrivePro apk is delivred from here [Drive Pro](https://github.com/hakkrak10-crypto/DrivePro/actions/runs/52708229712) by
+hakkrak10-crypt and contributors. It is an independent project, not affiliated with or
 endorsed by Telegram.
 
 Licensed under the [Apache License 2.0](LICENSE). TDLib is BSL-1.0; the prebuilt
 Android wrapper (`tdlibx/td`) is Apache-2.0.
+
+
+
+## Support
+
+thanks everyone for everything done for support project 
