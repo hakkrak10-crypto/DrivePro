@@ -1252,4 +1252,17 @@
         <item>قوس قزح</item>
         <item>سلطة فواكه</item>
     </string-array>
+    <string name="onboarding_api_title">مفاتيح API الخاصة بك على Telegram</string>
+    <string name="onboarding_api_subtitle">يخزّن DrivePro ملفاتك على Telegram. يطلب Telegram من كل تطبيق مفاتيحه الخاصة. مفاتيحك تبقى على هذا الهاتف.</string>
+    <string name="onboarding_api_reassurance_title">هذه ليست بيانات دخولك إلى Telegram</string>
+    <string name="onboarding_api_reassurance_body">لا تُدخل هنا رقم هاتفك ولا كلمة مرورك. هذه المفاتيح تعرّف التطبيق فقط لدى Telegram.</string>
+    <string name="onboarding_api_site_note">الموقع بالإنجليزية. إنه موقع Telegram الرسمي، وهذا طبيعي.</string>
+    <string name="onboarding_api_id_hint">أرقام فقط، الرقم المجاور لـ api_id (مثال 1234567)</string>
+    <string name="onboarding_api_hash_hint">32 حرفًا، الرمز المجاور لـ api_hash</string>
+    <string name="onboarding_api_id_invalid">أرقام فقط، الرقم الظاهر بجانب api_id على my.telegram.org</string>
+    <string name="onboarding_api_hash_invalid">32 حرفًا، كما هو ظاهر بجانب api_hash</string>
+    <string name="onboarding_api_paste">لصق</string>
+    <string name="onboarding_api_next_step">بعد ذلك سنطلب رقم هاتفك لربط حسابك على Telegram.</string>
+    <string name="onboarding_api_keys_rejected">لم يتعرّف Telegram على هذه المفاتيح. تأكّد أنها من صفحة API development tools الخاصة بك.</string>
+    <string name="onboarding_api_details">التفاصيل</string>
 </resources>

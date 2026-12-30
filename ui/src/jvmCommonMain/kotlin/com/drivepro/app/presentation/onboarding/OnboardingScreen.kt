@@ -116,6 +116,7 @@ fun OnboardingScreen(
                                 OnboardingStep.API_CREDENTIALS -> CredentialsStep(
                                     working = state.working,
                                     error = state.error,
+                                    errorDetail = state.errorDetail,
                                     onSubmit = viewModel::submitCredentials
                                 )
 

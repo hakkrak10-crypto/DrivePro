@@ -18,8 +18,9 @@ import com.drivepro.app.presentation.common.toUiText
 import com.drivepro.app.presentation.platform.PlatformCapabilities
 import com.drivepro.app.presentation.platform.StandardFolderPaths
 import com.drivepro.app.resources.Res
-import com.drivepro.app.resources.onboarding_api_hash_short
-import com.drivepro.app.resources.onboarding_api_id_number
+import com.drivepro.app.resources.onboarding_api_hash_invalid
+import com.drivepro.app.resources.onboarding_api_id_invalid
+import com.drivepro.app.resources.onboarding_api_keys_rejected
 import com.drivepro.app.resources.onboarding_enter_phone
 import com.drivepro.app.resources.onboarding_no_account
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -31,6 +32,7 @@ import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
+import org.jetbrains.compose.resources.StringResource
 import kotlin.time.Duration.Companion.milliseconds
 
 class OnboardingViewModel(
@@ -110,10 +112,22 @@ class OnboardingViewModel(
                     error = UiText.Resource(Res.string.onboarding_no_account)
                 )
 
-                is TelegramAuthState.Failed -> current.copy(
-                    working = false,
-                    error = UiText.Plain(state.message)
-                )
+                is TelegramAuthState.Failed -> {
+                    val friendly = friendlyApiKeyError(state.message)
+                    if (friendly != null) {
+                        current.copy(
+                            working = false,
+                            error = UiText.Resource(friendly),
+                            errorDetail = state.message
+                        )
+                    } else {
+                        current.copy(
+                            working = false,
+                            error = UiText.Plain(state.message),
+                            errorDetail = null
+                        )
+                    }
+                }
 
                 is TelegramAuthState.Ready ->
                     // A signed-in user reopening the app resumes past sign-in.
@@ -147,20 +161,32 @@ class OnboardingViewModel(
     }
 
     fun submitCredentials(apiIdText: String, apiHash: String) {
-        val apiId = apiIdText.trim().toIntOrNull()
-        if (apiId == null || apiId <= 0) {
-            _uiState.update { it.copy(error = UiText.Resource(Res.string.onboarding_api_id_number)) }
+        val id = apiIdText.trim()
+        val apiId = id.toIntOrNull()
+        if (apiId == null || apiId <= 0 || !API_ID_PATTERN.matches(id)) {
+            _uiState.update {
+                it.copy(
+                    error = UiText.Resource(Res.string.onboarding_api_id_invalid),
+                    errorDetail = null
+                )
+            }
             return
         }
 
-        if (apiHash.trim().length < 16) {
-            _uiState.update { it.copy(error = UiText.Resource(Res.string.onboarding_api_hash_short)) }
+        val hash = apiHash.trim()
+        if (!API_HASH_PATTERN.matches(hash)) {
+            _uiState.update {
+                it.copy(
+                    error = UiText.Resource(Res.string.onboarding_api_hash_invalid),
+                    errorDetail = null
+                )
+            }
             return
         }
 
         runAction {
             val result =
-                telegramAuthRepository.configure(TelegramCredentials(apiId, apiHash.trim()))
+                telegramAuthRepository.configure(TelegramCredentials(apiId, hash))
 
             if (result is AppResult.Success) {
                 onAuthStateChanged(telegramAuthRepository.authState.value)
@@ -270,14 +296,14 @@ class OnboardingViewModel(
      * gets one.
      */
     fun onPermissionsResolved() {
-        _uiState.update { it.copy(working = true, error = null) }
+        _uiState.update { it.copy(working = true, error = null, errorDetail = null) }
         viewModelScope.launch { loadOrCreateDrive() }
     }
 
     fun retryDriveSetup() {
         if (_uiState.value.working) return
 
-        _uiState.update { it.copy(working = true, error = null) }
+        _uiState.update { it.copy(working = true, error = null, errorDetail = null) }
         viewModelScope.launch { loadOrCreateDrive() }
     }
 
@@ -415,19 +441,39 @@ class OnboardingViewModel(
     }
 
     private fun runAction(block: suspend () -> AppResult<*>) {
-        _uiState.update { it.copy(working = true, error = null) }
+        _uiState.update { it.copy(working = true, error = null, errorDetail = null) }
         viewModelScope.launch {
             when (val result = block()) {
                 is AppResult.Success -> Unit
                 is AppResult.Failure -> _uiState.update {
-                    it.copy(working = false, error = result.error.toUiText())
+                    it.copy(
+                        working = false,
+                        error = result.error.toUiText(),
+                        errorDetail = null
+                    )
                 }
             }
         }
     }
 
+    /** Telegram rejects these two codes when the keys do not belong to an app. */
+    private fun friendlyApiKeyError(message: String): StringResource? {
+        val text = message.lowercase()
+        val keysRejected = text.contains("api_id_invalid") ||
+            text.contains("apiidinvalid") ||
+            text.contains("api_hash_invalid") ||
+            text.contains("apihashinvalid")
+        return if (keysRejected) Res.string.onboarding_api_keys_rejected else null
+    }
+
     private companion object {
         const val COUNTRY_LOAD_TIMEOUT_MS = 8_000L
         const val DEFAULT_DRIVE_LABEL = ""
+
+        /** TDLib takes api_id as a 32-bit integer, so nine digits covers every real value. */
+        val API_ID_PATTERN = Regex("\\d{5,9}")
+
+        /** Telegram hands out a 32 character hexadecimal api_hash. */
+        val API_HASH_PATTERN = Regex("[0-9a-fA-F]{32}")
     }
 }
