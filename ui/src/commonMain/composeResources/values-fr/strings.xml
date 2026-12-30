@@ -1199,4 +1199,23 @@
     <string name="onboarding_api_next_step">Ensuite, nous vous demanderons votre numéro de téléphone pour connecter votre compte Telegram.</string>
     <string name="onboarding_api_keys_rejected">Telegram n'a pas reconnu ces clés. Vérifiez qu'elles viennent bien de votre page API development tools.</string>
     <string name="onboarding_api_details">Détails</string>
+    <string name="onboarding_phone_will_send">Nous allons envoyer un code de vérification à ce numéro, par SMS ou dans Telegram.</string>
+    <string name="onboarding_phone_too_short">Trop peu de chiffres. Vérifiez le numéro, sans l'indicatif.</string>
+    <string name="onboarding_phone_too_long">Trop de chiffres pour un numéro de téléphone.</string>
+    <string name="onboarding_code_where_title">Où trouver le code</string>
+    <string name="onboarding_code_account">Compte : %1$s</string>
+    <string name="onboarding_code_digits">Le code fait %1$d chiffres.</string>
+    <string name="onboarding_code_resend_in">Renvoyer dans %1$s</string>
+    <string name="onboarding_code_missing_title">Rien reçu ?</string>
+    <string name="onboarding_code_missing_devices">Si Telegram est ouvert sur un autre appareil, le code arrive souvent là.</string>
+    <string name="onboarding_code_missing_number">Vérifiez que le numéro ci-dessus est bien le vôtre.</string>
+    <string name="onboarding_code_missing_wait">Un SMS peut prendre une minute. Attendez la fin du compte à rebours avant de redemander.</string>
+    <string name="onboarding_code_change_number">Changer de numéro</string>
+    <string name="onboarding_password_where_title">Où trouver ce mot de passe</string>
+    <string name="onboarding_password_where_body">C'est le mot de passe défini dans Telegram, dans Paramètres, Confidentialité et sécurité, Validation en deux étapes. DrivePro ne le stocke pas et ne peut pas le retrouver.</string>
+    <string name="onboarding_password_hint">Indice : %1$s</string>
+    <string name="onboarding_step_error">Telegram n'a pas accepté cette étape. Vérifiez ce que vous avez saisi et réessayez.</string>
+    <string name="error_phone_banned">Telegram a bloqué ce numéro. Utilisez un autre numéro, ou contactez le support Telegram.</string>
+    <string name="error_phone_flood">Trop de tentatives avec ce numéro. Réessayez plus tard.</string>
+    <string name="error_code_expired">Ce code a expiré. Demandez-en un nouveau.</string>
 </resources>

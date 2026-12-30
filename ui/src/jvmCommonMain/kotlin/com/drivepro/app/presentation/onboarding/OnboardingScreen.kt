@@ -123,6 +123,7 @@ fun OnboardingScreen(
                                 OnboardingStep.EMAIL_ADDRESS -> EmailAddressStep(
                                     working = state.working,
                                     error = state.error,
+                                    errorDetail = state.errorDetail,
                                     onSubmit = viewModel::submitEmailAddress
                                 )
 
@@ -131,6 +132,7 @@ fun OnboardingScreen(
                                     error = state.error,
                                     emailPattern = state.codePhoneNumber,
                                     codeLength = state.codeLength,
+                                    errorDetail = state.errorDetail,
                                     onSubmit = viewModel::submitEmailCode
                                 )
 
@@ -151,6 +153,7 @@ fun OnboardingScreen(
                                     onOpenProxy = onOpenProxy,
                                     working = state.working,
                                     error = state.error,
+                                    errorDetail = state.errorDetail,
                                     registrationRequired = state.registrationRequired,
                                     onSubmit = viewModel::submitPhone
                                 )
@@ -158,16 +161,20 @@ fun OnboardingScreen(
                                 OnboardingStep.CODE -> CodeStep(
                                     working = state.working,
                                     error = state.error,
+                                    errorDetail = state.errorDetail,
                                     phoneNumber = state.codePhoneNumber,
                                     channel = state.codeChannel,
                                     codeLength = state.codeLength,
+                                    resendRemainingSeconds = state.resendRemainingSeconds,
                                     onSubmit = viewModel::submitCode,
-                                    onResend = viewModel::resendCode
+                                    onResend = viewModel::resendCode,
+                                    onChangeNumber = viewModel::changeNumber
                                 )
 
                                 OnboardingStep.PASSWORD -> PasswordStep(
                                     working = state.working,
                                     error = state.error,
+                                    errorDetail = state.errorDetail,
                                     hint = state.passwordHint,
                                     onSubmit = viewModel::submitPassword
                                 )

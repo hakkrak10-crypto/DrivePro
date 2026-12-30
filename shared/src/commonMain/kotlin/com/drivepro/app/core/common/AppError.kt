@@ -53,6 +53,12 @@ sealed interface AppError {
 
     data object IncorrectPassword : AppError
 
+    data object PhoneNumberBanned : AppError
+
+    data object PhoneNumberFlood : AppError
+
+    data object CodeExpired : AppError
+
     data class UnsupportedOperation(val reason: String? = null) : AppError
 
     data class EncryptionFailure(val stage: String? = null) : AppError

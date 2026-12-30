@@ -6,6 +6,7 @@ import com.drivepro.app.resources.error_authentication_failed
 import com.drivepro.app.resources.error_backup_folders_unreadable
 import com.drivepro.app.resources.error_backup_running
 import com.drivepro.app.resources.error_channel_limit
+import com.drivepro.app.resources.error_code_expired
 import com.drivepro.app.resources.error_encryption_failed
 import com.drivepro.app.resources.error_file_too_large
 import com.drivepro.app.resources.error_folder_exists
@@ -24,6 +25,8 @@ import com.drivepro.app.resources.error_no_remote_copy
 import com.drivepro.app.resources.error_not_found
 import com.drivepro.app.resources.error_not_supported
 import com.drivepro.app.resources.error_permission_denied
+import com.drivepro.app.resources.error_phone_banned
+import com.drivepro.app.resources.error_phone_flood
 import com.drivepro.app.resources.error_rate_limited
 import com.drivepro.app.resources.error_sign_in_required
 import com.drivepro.app.resources.error_telegram
@@ -70,6 +73,9 @@ fun AppError.toUiText(): UiText = when (this) {
     is AppError.InvalidPhoneNumber -> UiText.Resource(Res.string.error_invalid_phone)
     is AppError.IncorrectCode -> UiText.Resource(Res.string.error_incorrect_code)
     is AppError.IncorrectPassword -> UiText.Resource(Res.string.error_incorrect_password)
+    is AppError.PhoneNumberBanned -> UiText.Resource(Res.string.error_phone_banned)
+    is AppError.PhoneNumberFlood -> UiText.Resource(Res.string.error_phone_flood)
+    is AppError.CodeExpired -> UiText.Resource(Res.string.error_code_expired)
     is AppError.UnsupportedOperation ->
         reason?.let(UiText::Plain) ?: UiText.Resource(Res.string.error_not_supported)
 
