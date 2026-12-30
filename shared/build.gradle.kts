@@ -14,7 +14,7 @@ kotlin {
     }
 
     android {
-        namespace = "com.drdisagree.teledrive.shared"
+        namespace = "com.drivepro.app.shared"
         compileSdk {
             version = release(37) { minorApiLevel = 2 }
         }

@@ -13,7 +13,7 @@ kotlin {
     }
 
     android {
-        namespace = "com.drdisagree.teledrive.ui"
+        namespace = "com.drivepro.app.ui"
         compileSdk {
             version = release(37) { minorApiLevel = 2 }
         }
@@ -90,7 +90,7 @@ val composeResourcesWithLegacyCodes = tasks.register<Sync>("composeResourcesWith
 }
 
 compose.resources {
-    packageOfResClass = "com.drdisagree.teledrive.resources"
+    packageOfResClass = "com.drivepro.app.resources"
     publicResClass = true
     customDirectory(
         sourceSetName = "commonMain",
