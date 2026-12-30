@@ -10,17 +10,25 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.asSkiaBitmap
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.captureToImage
+import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onAllNodes
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import com.drivepro.app.presentation.common.UiText
 import com.drivepro.app.presentation.onboarding.steps.CredentialsStep
 import com.drivepro.app.presentation.platform.LocalPlatformCapabilities
 import com.drivepro.app.presentation.platform.PlatformCapabilities
 import com.drivepro.app.presentation.theme.DriveProTheme
+import com.drivepro.app.resources.Res
+import com.drivepro.app.resources.onboarding_api_keys_rejected
 import org.jetbrains.skia.EncodedImageFormat
 import org.jetbrains.skia.Image
 import org.junit.After
@@ -33,6 +41,9 @@ import java.util.Locale
 /**
  * Renders the API keys step with the real composable, theme and strings, and writes the
  * frames to ui/build/screenshots. CI publishes them as the ui-screenshots artifact.
+ *
+ * The layout direction is provided the way DriveProApp provides it, so the Arabic frame
+ * mirrors exactly as it does in the app.
  */
 @OptIn(ExperimentalTestApi::class)
 class CredentialsScreenshotTest {
@@ -47,12 +58,19 @@ class CredentialsScreenshotTest {
         Locale.setDefault(originalLocale)
     }
 
-    private fun render(name: String, locale: Locale, scrollTo: Int) {
+    private fun show(
+        locale: Locale,
+        layoutDirection: LayoutDirection = LayoutDirection.Ltr,
+        scrollTo: Int = 0,
+        error: UiText? = null,
+        errorDetail: String? = null
+    ) {
         Locale.setDefault(locale)
 
         rule.setContent {
             CompositionLocalProvider(
                 LocalDensity provides Density(1f),
+                LocalLayoutDirection provides layoutDirection,
                 LocalPlatformCapabilities provides ScreenshotCapabilities
             ) {
                 DriveProTheme(darkTheme = false) {
@@ -62,8 +80,8 @@ class CredentialsScreenshotTest {
                             LaunchedEffect(scrollTo) { scroll.scrollTo(scrollTo) }
                             CredentialsStep(
                                 working = false,
-                                error = null,
-                                errorDetail = null,
+                                error = error,
+                                errorDetail = errorDetail,
                                 onSubmit = { _, _ -> }
                             )
                         }
@@ -75,7 +93,9 @@ class CredentialsScreenshotTest {
         rule.waitForIdle()
         rule.mainClock.advanceTimeBy(500)
         rule.waitForIdle()
+    }
 
+    private fun capture(name: String) {
         val image = rule.onNodeWithTag(SHOT).captureToImage()
         val png = Image.makeFromBitmap(image.asSkiaBitmap())
             .encodeToData(EncodedImageFormat.PNG)
@@ -90,27 +110,56 @@ class CredentialsScreenshotTest {
 
     @Test
     fun `english top`() {
-        render("onboarding-api-keys-en-top.png", Locale.ENGLISH, scrollTo = 0)
+        show(Locale.ENGLISH)
+        capture("onboarding-api-keys-en-top.png")
     }
 
     @Test
     fun `english fields`() {
-        render("onboarding-api-keys-en-fields.png", Locale.ENGLISH, scrollTo = 620)
+        show(Locale.ENGLISH, scrollTo = 620)
+        capture("onboarding-api-keys-en-fields.png")
     }
 
     @Test
     fun `french top`() {
-        render("onboarding-api-keys-fr-top.png", Locale.FRANCE, scrollTo = 0)
+        show(Locale.FRANCE)
+        capture("onboarding-api-keys-fr-top.png")
     }
 
     @Test
     fun `french fields`() {
-        render("onboarding-api-keys-fr-fields.png", Locale.FRANCE, scrollTo = 620)
+        show(Locale.FRANCE, scrollTo = 620)
+        capture("onboarding-api-keys-fr-fields.png")
     }
 
     @Test
-    fun `arabic top`() {
-        render("onboarding-api-keys-ar-top.png", Locale.forLanguageTag("ar"), scrollTo = 0)
+    fun `arabic top mirrors`() {
+        show(Locale.forLanguageTag("ar"), LayoutDirection.Rtl)
+        capture("onboarding-api-keys-ar-top.png")
+    }
+
+    @Test
+    fun `french fields with invalid values`() {
+        show(Locale.FRANCE, scrollTo = 620)
+
+        rule.onAllNodes(hasSetTextAction())[0].performTextInput("abc")
+        rule.onAllNodes(hasSetTextAction())[1].performTextInput("123")
+        rule.waitForIdle()
+        rule.mainClock.advanceTimeBy(300)
+        rule.waitForIdle()
+
+        capture("onboarding-api-keys-fr-errors.png")
+    }
+
+    @Test
+    fun `french keys rejected by telegram`() {
+        show(
+            locale = Locale.FRANCE,
+            scrollTo = 760,
+            error = UiText.Resource(Res.string.onboarding_api_keys_rejected),
+            errorDetail = "API_ID_INVALID"
+        )
+        capture("onboarding-api-keys-fr-rejected.png")
     }
 
     private object ScreenshotCapabilities : PlatformCapabilities {
