@@ -44,7 +44,7 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "TeleDrive"
+rootProject.name = "DrivePro"
 include(":android")
 include(":shared")
 include(":ui")
