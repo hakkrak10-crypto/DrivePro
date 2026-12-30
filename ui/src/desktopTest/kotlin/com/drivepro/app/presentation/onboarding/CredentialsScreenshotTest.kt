@@ -16,7 +16,6 @@ import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.junit4.createComposeRule
-import androidx.compose.ui.test.onAllNodes
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.unit.Density
@@ -142,8 +141,8 @@ class CredentialsScreenshotTest {
     fun `french fields with invalid values`() {
         show(Locale.FRANCE, scrollTo = 620)
 
-        rule.onAllNodes(hasSetTextAction())[0].performTextInput("abc")
-        rule.onAllNodes(hasSetTextAction())[1].performTextInput("123")
+        rule.onAllNodes(hasSetTextAction())[0].performTextInput("1234")
+        rule.onAllNodes(hasSetTextAction())[1].performTextInput("abc123")
         rule.waitForIdle()
         rule.mainClock.advanceTimeBy(300)
         rule.waitForIdle()
