@@ -23,10 +23,12 @@ import com.drivepro.app.presentation.platform.PlatformCapabilities
 import com.drivepro.app.presentation.theme.DriveProTheme
 import org.jetbrains.skia.EncodedImageFormat
 import org.jetbrains.skia.Image
+import org.junit.After
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import java.io.File
+import java.util.Locale
 
 /**
  * Renders the API keys step with the real composable, theme and strings, and writes the
@@ -38,7 +40,16 @@ class CredentialsScreenshotTest {
     @get:Rule
     val rule = createComposeRule()
 
-    private fun render(name: String, scrollTo: Int) {
+    private val originalLocale: Locale = Locale.getDefault()
+
+    @After
+    fun restoreLocale() {
+        Locale.setDefault(originalLocale)
+    }
+
+    private fun render(name: String, locale: Locale, scrollTo: Int) {
+        Locale.setDefault(locale)
+
         rule.setContent {
             CompositionLocalProvider(
                 LocalDensity provides Density(1f),
@@ -78,13 +89,28 @@ class CredentialsScreenshotTest {
     }
 
     @Test
-    fun `top of the api keys step`() {
-        render("onboarding-api-keys-top.png", scrollTo = 0)
+    fun `english top`() {
+        render("onboarding-api-keys-en-top.png", Locale.ENGLISH, scrollTo = 0)
     }
 
     @Test
-    fun `fields of the api keys step`() {
-        render("onboarding-api-keys-fields.png", scrollTo = 620)
+    fun `english fields`() {
+        render("onboarding-api-keys-en-fields.png", Locale.ENGLISH, scrollTo = 620)
+    }
+
+    @Test
+    fun `french top`() {
+        render("onboarding-api-keys-fr-top.png", Locale.FRANCE, scrollTo = 0)
+    }
+
+    @Test
+    fun `french fields`() {
+        render("onboarding-api-keys-fr-fields.png", Locale.FRANCE, scrollTo = 620)
+    }
+
+    @Test
+    fun `arabic top`() {
+        render("onboarding-api-keys-ar-top.png", Locale.forLanguageTag("ar"), scrollTo = 0)
     }
 
     private object ScreenshotCapabilities : PlatformCapabilities {
