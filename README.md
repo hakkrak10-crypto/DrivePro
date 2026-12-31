@@ -45,8 +45,6 @@ Latest release: [v1.8.1](https://github.com/hakkrak10-crypto/DrivePro/releases/t
 | x86 | 37.6 MB | [DrivePro-1.8.1-x86-release.apk](https://github.com/hakkrak10-crypto/DrivePro/releases/download/v1.8.1/DrivePro-1.8.1-x86-release.apk) | Older 32-bit emulators |
 | universal | 106.2 MB | [DrivePro-1.8.1-universal-release.apk](https://github.com/hakkrak10-crypto/DrivePro/releases/download/v1.8.1/DrivePro-1.8.1-universal-release.apk) | Every architecture in one file, the safe choice when unsure |
 
-The `DrivePro-1.8.1-release.aab` file on the same release is the Android App Bundle for Google Play. It does not install on a phone.
-
 All of these APKs need Android 8.0 (API 26) or newer.
 
 All files are signed with the same key, so a new version installs over the old one without uninstalling it first. Certificate SHA-256: `7E:0E:1A:1B:90:CA:83:2F:56:1F:AC:64:6B:DD:8A:6B:33:9F:84:F5:2E:EC:6E:26:2A:CB:1F:13:DC:70:0B:35`
