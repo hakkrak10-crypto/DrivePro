@@ -23,6 +23,7 @@ import androidx.compose.material.icons.filled.Email
 internal fun EmailCodeStep(
     working: Boolean,
     error: UiText?,
+    errorDetail: String?,
     emailPattern: String,
     codeLength: Int?,
     onSubmit: (String) -> Unit
@@ -49,6 +50,7 @@ internal fun EmailCodeStep(
         ErrorAndAction(
             working = working,
             error = error,
+            details = errorDetail,
             actionLabel = stringResource(Res.string.onboarding_verify),
             enabled = code.isNotBlank(),
             onAction = { onSubmit(code) }

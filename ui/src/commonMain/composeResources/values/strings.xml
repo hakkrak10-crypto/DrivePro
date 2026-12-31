@@ -1183,4 +1183,23 @@
     <string name="onboarding_api_next_step">Next, we will ask for your phone number to connect your Telegram account.</string>
     <string name="onboarding_api_keys_rejected">Telegram did not recognise these keys. Check they come from your own API development tools page.</string>
     <string name="onboarding_api_details">Details</string>
+    <string name="onboarding_phone_will_send">We will send a verification code to this number, by SMS or inside Telegram.</string>
+    <string name="onboarding_phone_too_short">Too few digits. Check the number, without the country code.</string>
+    <string name="onboarding_phone_too_long">Too many digits for a phone number.</string>
+    <string name="onboarding_code_where_title">Where to find the code</string>
+    <string name="onboarding_code_account">Account: %1$s</string>
+    <string name="onboarding_code_digits">The code has %1$d digits.</string>
+    <string name="onboarding_code_resend_in">Resend in %1$s</string>
+    <string name="onboarding_code_missing_title">Nothing received?</string>
+    <string name="onboarding_code_missing_devices">If Telegram is signed in on another device, the code often arrives there.</string>
+    <string name="onboarding_code_missing_number">Check that the number above is really yours.</string>
+    <string name="onboarding_code_missing_wait">A text can take a minute. Wait for the countdown before asking again.</string>
+    <string name="onboarding_code_change_number">Change number</string>
+    <string name="onboarding_password_where_title">Where to find this password</string>
+    <string name="onboarding_password_where_body">It is the password you set in Telegram, under Settings, Privacy and Security, Two-Step Verification. DrivePro does not store it and cannot recover it.</string>
+    <string name="onboarding_password_hint">Hint: %1$s</string>
+    <string name="onboarding_step_error">Telegram did not accept this step. Check what you entered and try again.</string>
+    <string name="error_phone_banned">Telegram has blocked this number. Use another number, or contact Telegram support.</string>
+    <string name="error_phone_flood">Too many attempts with this number. Try again later.</string>
+    <string name="error_code_expired">This code has expired. Send a new one.</string>
 </resources>

@@ -23,6 +23,7 @@ import androidx.compose.material.icons.filled.Email
 internal fun EmailAddressStep(
     working: Boolean,
     error: UiText?,
+    errorDetail: String?,
     onSubmit: (String) -> Unit
 ) {
     var email by rememberSaveable { mutableStateOf("") }
@@ -43,6 +44,7 @@ internal fun EmailAddressStep(
         ErrorAndAction(
             working = working,
             error = error,
+            details = errorDetail,
             actionLabel = stringResource(Res.string.onboarding_email_continue),
             enabled = email.isNotBlank(),
             onAction = { onSubmit(email) }

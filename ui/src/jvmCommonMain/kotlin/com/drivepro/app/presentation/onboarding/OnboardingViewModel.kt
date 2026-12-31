@@ -20,9 +20,13 @@ import com.drivepro.app.presentation.platform.StandardFolderPaths
 import com.drivepro.app.resources.Res
 import com.drivepro.app.resources.onboarding_api_hash_invalid
 import com.drivepro.app.resources.onboarding_api_id_invalid
+import com.drivepro.app.resources.error_rate_limited
 import com.drivepro.app.resources.onboarding_api_keys_rejected
 import com.drivepro.app.resources.onboarding_enter_phone
 import com.drivepro.app.resources.onboarding_no_account
+import com.drivepro.app.resources.onboarding_step_error
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -52,6 +56,9 @@ class OnboardingViewModel(
     )
     val uiState: StateFlow<OnboardingUiState> = _uiState.asStateFlow()
 
+    private var resendJob: Job? = null
+    private var retryJob: Job? = null
+
     init {
         telegramAuthRepository.authState
             .onEach(::onAuthStateChanged)
@@ -59,12 +66,26 @@ class OnboardingViewModel(
     }
 
     private fun onAuthStateChanged(state: TelegramAuthState) {
+        if (state is TelegramAuthState.WaitingForCode) {
+            startResendCountdown(state.resendTimeoutSeconds)
+        }
+
         _uiState.update { current ->
             when (state) {
                 // Falling back from a QR wait means the token died, so the cached link is dropped.
                 is TelegramAuthState.WaitingForPhoneNumber -> when {
                     current.step == OnboardingStep.API_CREDENTIALS && current.working ->
                         current.copy(step = OnboardingStep.PHONE, working = false, error = null)
+
+                    // Changing the number restarts the session, and the phone step comes back.
+                    current.step == OnboardingStep.CODE || current.step == OnboardingStep.PASSWORD ->
+                        current.copy(
+                            step = OnboardingStep.PHONE,
+                            working = false,
+                            error = null,
+                            errorDetail = null,
+                            resendRemainingSeconds = 0
+                        )
 
                     current.qrLink != null -> current.copy(working = false, qrLink = null)
                     else -> current
@@ -74,6 +95,7 @@ class OnboardingViewModel(
                     step = OnboardingStep.CODE,
                     working = false,
                     error = null,
+                    errorDetail = null,
                     codePhoneNumber = state.phoneNumber,
                     codeChannel = state.channel,
                     codeLength = state.codeLength
@@ -114,19 +136,11 @@ class OnboardingViewModel(
 
                 is TelegramAuthState.Failed -> {
                     val friendly = friendlyApiKeyError(state.message)
-                    if (friendly != null) {
-                        current.copy(
-                            working = false,
-                            error = UiText.Resource(friendly),
-                            errorDetail = state.message
-                        )
-                    } else {
-                        current.copy(
-                            working = false,
-                            error = UiText.Plain(state.message),
-                            errorDetail = null
-                        )
-                    }
+                    current.copy(
+                        working = false,
+                        error = UiText.Resource(friendly ?: Res.string.onboarding_step_error),
+                        errorDetail = state.message
+                    )
                 }
 
                 is TelegramAuthState.Ready ->
@@ -287,8 +301,28 @@ class OnboardingViewModel(
         runAction { telegramAuthRepository.submitPassword(password) }
     }
 
+    /** Telegram refuses a resend before the delay it announced, so the button follows that delay. */
     fun resendCode() {
+        if (_uiState.value.resendRemainingSeconds > 0) return
         runAction { telegramAuthRepository.resendCode() }
+    }
+
+    /**
+     * A wrong number can only be fixed by going back: TDLib refuses a new number while it waits for
+     * a code, so the session restarts and the phone step comes back.
+     */
+    fun changeNumber() {
+        resendJob?.cancel()
+        _uiState.update {
+            it.copy(
+                step = OnboardingStep.PHONE,
+                working = false,
+                error = null,
+                errorDetail = null,
+                resendRemainingSeconds = 0
+            )
+        }
+        viewModelScope.launch { telegramAuthRepository.restartAuthentication() }
     }
 
     /**
@@ -441,18 +475,74 @@ class OnboardingViewModel(
     }
 
     private fun runAction(block: suspend () -> AppResult<*>) {
+        retryJob?.cancel()
         _uiState.update { it.copy(working = true, error = null, errorDetail = null) }
         viewModelScope.launch {
             when (val result = block()) {
                 is AppResult.Success -> Unit
-                is AppResult.Failure -> _uiState.update {
-                    it.copy(
-                        working = false,
-                        error = result.error.toUiText(),
-                        errorDetail = null
-                    )
+                is AppResult.Failure -> {
+                    val error = result.error
+                    val (text, detail) = onboardingError(error)
+                    _uiState.update {
+                        it.copy(working = false, error = text, errorDetail = detail)
+                    }
+
+                    if (error is AppError.RateLimited) {
+                        startRetryCountdown(error.retryAfterSeconds)
+                    }
                 }
             }
+        }
+    }
+
+    /**
+     * The sign-in steps show a sentence the user can act on, and keep the raw TDLib text for the
+     * Details section instead of putting it in the banner.
+     */
+    private fun onboardingError(error: AppError): Pair<UiText, String?> = when (error) {
+        is AppError.TelegramError ->
+            UiText.Resource(Res.string.onboarding_step_error) to "${error.code}: ${error.message}"
+
+        is AppError.RateLimited ->
+            UiText.Resource(Res.string.error_rate_limited, error.retryAfterSeconds) to null
+
+        else -> error.toUiText() to null
+    }
+
+    private fun startResendCountdown(seconds: Int) {
+        resendJob?.cancel()
+        if (seconds <= 0) {
+            _uiState.update { it.copy(resendRemainingSeconds = 0) }
+            return
+        }
+
+        _uiState.update { it.copy(resendRemainingSeconds = seconds) }
+        resendJob = viewModelScope.launch {
+            var remaining = seconds
+            while (remaining > 0) {
+                delay(COUNTDOWN_TICK_MS)
+                remaining--
+                _uiState.update { it.copy(resendRemainingSeconds = remaining) }
+            }
+        }
+    }
+
+    /** A rate limit is a wait, so the banner counts down and clears itself when the wait is over. */
+    private fun startRetryCountdown(seconds: Int) {
+        retryJob?.cancel()
+        if (seconds <= 0) return
+
+        retryJob = viewModelScope.launch {
+            var remaining = seconds
+            while (remaining > 0) {
+                _uiState.update {
+                    it.copy(error = UiText.Resource(Res.string.error_rate_limited, remaining))
+                }
+                delay(COUNTDOWN_TICK_MS)
+                remaining--
+            }
+
+            _uiState.update { it.copy(error = null) }
         }
     }
 
@@ -468,6 +558,7 @@ class OnboardingViewModel(
 
     private companion object {
         const val COUNTRY_LOAD_TIMEOUT_MS = 8_000L
+        const val COUNTDOWN_TICK_MS = 1_000L
         const val DEFAULT_DRIVE_LABEL = ""
 
         /** TDLib takes api_id as a 32-bit integer, so nine digits covers every real value. */

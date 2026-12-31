@@ -7,6 +7,7 @@ import com.drivepro.app.core.telegram.TelegramClient
 import com.drivepro.app.core.telegram.TelegramConnectionState
 import com.drivepro.app.core.telegram.TelegramCredentials
 import com.drivepro.app.core.telegram.TelegramException
+import com.drivepro.app.core.telegram.toAppError
 import com.drivepro.app.core.telegram.TelegramUser
 import com.drivepro.app.domain.model.CountryList
 import com.drivepro.app.domain.repository.ProxyRepository
@@ -118,24 +119,5 @@ class TelegramAuthRepositoryImpl(
         AppResult.Success(Unit)
     } catch (e: TelegramException) {
         AppResult.Failure(e.toAppError())
-    }
-
-    private fun TelegramException.toAppError(): AppError = when {
-        isRateLimit -> AppError.RateLimited(retryAfterSeconds ?: 0)
-        code == 401 -> AppError.AuthenticationRequired
-
-        message.contains("PHONE_NUMBER_INVALID") ->
-            AppError.InvalidPhoneNumber
-
-        message.contains("PHONE_CODE_INVALID") ->
-            AppError.IncorrectCode
-
-        message.contains("PASSWORD_HASH_INVALID") ->
-            AppError.IncorrectPassword
-
-        message.contains("API_ID_INVALID") ->
-            AppError.InvalidApiCredentials
-
-        else -> AppError.TelegramError(code, message)
     }
 }

@@ -1265,4 +1265,23 @@
     <string name="onboarding_api_next_step">بعد ذلك سنطلب رقم هاتفك لربط حسابك على Telegram.</string>
     <string name="onboarding_api_keys_rejected">لم يتعرّف Telegram على هذه المفاتيح. تأكّد أنها من صفحة API development tools الخاصة بك.</string>
     <string name="onboarding_api_details">التفاصيل</string>
+    <string name="onboarding_phone_will_send">سنرسل رمز تحقق إلى هذا الرقم، عبر SMS أو داخل Telegram.</string>
+    <string name="onboarding_phone_too_short">الأرقام قليلة جدًا. تحقق من الرقم بدون رمز الدولة.</string>
+    <string name="onboarding_phone_too_long">أرقام أكثر من اللازم لرقم هاتف.</string>
+    <string name="onboarding_code_where_title">أين تجد الرمز</string>
+    <string name="onboarding_code_account">الحساب: %1$s</string>
+    <string name="onboarding_code_digits">يتكون الرمز من %1$d أرقام.</string>
+    <string name="onboarding_code_resend_in">إعادة الإرسال بعد %1$s</string>
+    <string name="onboarding_code_missing_title">لم يصلك شيء؟</string>
+    <string name="onboarding_code_missing_devices">إذا كان Telegram مفتوحًا على جهاز آخر، فالرمز يصل غالبًا إلى هناك.</string>
+    <string name="onboarding_code_missing_number">تأكد أن الرقم أعلاه هو رقمك فعلًا.</string>
+    <string name="onboarding_code_missing_wait">قد تستغرق الرسالة دقيقة. انتظر انتهاء العد التنازلي قبل الطلب مرة أخرى.</string>
+    <string name="onboarding_code_change_number">تغيير الرقم</string>
+    <string name="onboarding_password_where_title">أين تجد كلمة المرور هذه</string>
+    <string name="onboarding_password_where_body">هي كلمة المرور التي ضبطتها في Telegram، في الإعدادات ثم الخصوصية والأمان ثم التحقق بخطوتين. لا يخزّنها DrivePro ولا يستطيع استعادتها.</string>
+    <string name="onboarding_password_hint">تلميح: %1$s</string>
+    <string name="onboarding_step_error">لم يقبل Telegram هذه الخطوة. تحقق مما أدخلته وحاول مجددًا.</string>
+    <string name="error_phone_banned">حظر Telegram هذا الرقم. استخدم رقمًا آخر أو تواصل مع دعم Telegram.</string>
+    <string name="error_phone_flood">محاولات كثيرة بهذا الرقم. حاول لاحقًا.</string>
+    <string name="error_code_expired">انتهت صلاحية هذا الرمز. اطلب رمزًا جديدًا.</string>
 </resources>
