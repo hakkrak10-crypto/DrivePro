@@ -8,15 +8,19 @@ import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.ProvidableCompositionLocal
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.asSkiaBitmap
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.platform.LocalLocaleList
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.text.intl.Locale as ComposeLocale
+import androidx.compose.ui.text.intl.LocaleList
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
@@ -41,8 +45,9 @@ import java.io.File
 import java.util.Locale
 
 /**
- * Renders the phone, code and password steps with the real composables, theme and strings, and
- * writes the frames to ui/build/screenshots. CI publishes them as the ui-screenshots artifact.
+ * Renders the phone, code and password steps with the real composables, theme, strings and
+ * locale list, and writes the frames to ui/build/screenshots. CI publishes them as the
+ * ui-screenshots artifact.
  */
 @OptIn(ExperimentalTestApi::class)
 class OnboardingAuthScreenshotTest {
@@ -59,6 +64,7 @@ class OnboardingAuthScreenshotTest {
 
     private fun show(
         locale: Locale = Locale.FRANCE,
+        localeTag: String = "fr",
         layoutDirection: LayoutDirection = LayoutDirection.Ltr,
         scrollTo: Int = 0,
         content: @Composable () -> Unit
@@ -69,6 +75,8 @@ class OnboardingAuthScreenshotTest {
             CompositionLocalProvider(
                 LocalDensity provides Density(1f),
                 LocalLayoutDirection provides layoutDirection,
+                (LocalLocaleList as ProvidableCompositionLocal<LocaleList>) provides
+                        LocaleList(ComposeLocale(localeTag)),
                 LocalPlatformCapabilities provides ScreenshotCapabilities
             ) {
                 DriveProTheme(darkTheme = false) {
@@ -101,8 +109,13 @@ class OnboardingAuthScreenshotTest {
         assertTrue("empty screenshot: ${file.absolutePath}", file.length() > 5_000)
     }
 
-    private fun phoneStep(scrollTo: Int = 0) {
-        show(scrollTo = scrollTo) {
+    private fun phoneStep(
+        locale: Locale = Locale.FRANCE,
+        localeTag: String = "fr",
+        layoutDirection: LayoutDirection = LayoutDirection.Ltr,
+        scrollTo: Int = 0
+    ) {
+        show(locale, localeTag, layoutDirection, scrollTo) {
             PhoneStep(
                 working = false,
                 error = null,
@@ -121,12 +134,15 @@ class OnboardingAuthScreenshotTest {
     }
 
     private fun codeStep(
+        locale: Locale = Locale.FRANCE,
+        localeTag: String = "fr",
+        layoutDirection: LayoutDirection = LayoutDirection.Ltr,
         remainingSeconds: Int = 0,
         error: UiText? = null,
         errorDetail: String? = null,
         scrollTo: Int = 0
     ) {
-        show(scrollTo = scrollTo) {
+        show(locale, localeTag, layoutDirection, scrollTo) {
             CodeStep(
                 working = false,
                 error = error,
@@ -149,9 +165,30 @@ class OnboardingAuthScreenshotTest {
     }
 
     @Test
+    fun `phone step in arabic`() {
+        phoneStep(
+            locale = Locale.forLanguageTag("ar"),
+            localeTag = "ar",
+            layoutDirection = LayoutDirection.Rtl
+        )
+        capture("onboarding-phone-ar.png")
+    }
+
+    @Test
     fun `code step`() {
         codeStep(scrollTo = 250)
         capture("onboarding-code-fr.png")
+    }
+
+    @Test
+    fun `code step in arabic`() {
+        codeStep(
+            locale = Locale.forLanguageTag("ar"),
+            localeTag = "ar",
+            layoutDirection = LayoutDirection.Rtl,
+            scrollTo = 250
+        )
+        capture("onboarding-code-ar.png")
     }
 
     @Test
@@ -182,6 +219,20 @@ class OnboardingAuthScreenshotTest {
             )
         }
         capture("onboarding-password-fr.png")
+    }
+
+    @Test
+    fun `password step in arabic`() {
+        show(Locale.forLanguageTag("ar"), "ar", LayoutDirection.Rtl) {
+            PasswordStep(
+                working = false,
+                error = null,
+                errorDetail = null,
+                hint = "Lyon 2019",
+                onSubmit = { _ -> }
+            )
+        }
+        capture("onboarding-password-ar.png")
     }
 
     private object ScreenshotCapabilities : PlatformCapabilities {
