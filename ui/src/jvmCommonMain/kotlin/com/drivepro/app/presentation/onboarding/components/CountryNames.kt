@@ -14,8 +14,13 @@ import java.util.Locale
 internal fun Country.localized(locale: Locale?): Country {
     if (locale == null) return this
 
+    val region = isoCode.uppercase(Locale.ROOT)
+
+    // ZZ and friends are not ISO regions: the platform would answer "unknown region" for them.
+    if (region !in ISO_COUNTRIES) return this
+
     val display = runCatching {
-        Locale.Builder().setRegion(isoCode.uppercase(Locale.ROOT)).build().getDisplayCountry(locale)
+        Locale.Builder().setRegion(region).build().getDisplayCountry(locale)
     }.getOrNull()
 
     return if (display.isNullOrBlank() || display.equals(isoCode, ignoreCase = true)) {
@@ -24,6 +29,8 @@ internal fun Country.localized(locale: Locale?): Country {
         copy(name = display)
     }
 }
+
+private val ISO_COUNTRIES: Set<String> = Locale.getISOCountries().toSet()
 
 /** The language the app is showing right now, so a language change renames the list. */
 @Composable
