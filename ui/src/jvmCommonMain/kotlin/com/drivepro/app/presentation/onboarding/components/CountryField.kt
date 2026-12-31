@@ -35,11 +35,12 @@ internal fun CountryField(
     onClick: () -> Unit
 ) {
     val fieldLabel = stringResource(Res.string.onboarding_country)
-    val fieldDescription = country?.name?.let { "$fieldLabel, $it" } ?: fieldLabel
+    val shown = localizedCountry(country)
+    val fieldDescription = shown?.name?.let { "$fieldLabel, $it" } ?: fieldLabel
 
     Box {
         OutlinedTextField(
-            value = country?.name.orEmpty(),
+            value = shown?.name.orEmpty(),
             onValueChange = {},
             readOnly = true,
             enabled = enabled,

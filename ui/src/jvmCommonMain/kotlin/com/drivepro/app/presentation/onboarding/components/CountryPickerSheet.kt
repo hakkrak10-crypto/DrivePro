@@ -45,13 +45,14 @@ internal fun CountryPickerSheet(
     onSelect: (Country) -> Unit
 ) {
     var query by rememberSaveable { mutableStateOf("") }
-    val matches = remember(countries, query) {
+    val shown = rememberLocalizedCountries(countries)
+    val matches = remember(shown, query) {
         val trimmed = query.trim()
 
         if (trimmed.isEmpty()) {
-            countries
+            shown
         } else {
-            countries.filter { country ->
+            shown.filter { country ->
                 country.name.contains(trimmed, ignoreCase = true) ||
                         country.callingCode.contains(trimmed) ||
                         country.isoCode.equals(trimmed, ignoreCase = true)
